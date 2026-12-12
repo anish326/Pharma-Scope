@@ -1,9 +1,30 @@
 # Pharma Scope
 
-Autonomous public-source financial research for pharma and healthcare companies. The application collects evidence, calculates relationships, forms and challenges hypotheses, and withholds unsupported conclusions.
+Pharma Scope investigates financial questions about pharmaceutical and healthcare companies. It gathers public evidence, checks the numbers and tests competing explanations. The dashboard shows which conclusions the evidence supports and which the system withheld.
 
-## Read the right document
+This standalone copy of [SaanviBeledeNaga/Pharma-Scope](https://github.com/SaanviBeledeNaga/Pharma-Scope) updates the setup instructions. The application code is unchanged from [34bbbf2](https://github.com/SaanviBeledeNaga/Pharma-Scope/commit/34bbbf2d557a29f66d1bc041791fe30c9cd0c04e).
 
+## Quick start
+
+Use Python 3.11 or newer. In PowerShell, open the project directory and install the dependencies. The following commands preserve any existing `.env` file.
+
+```powershell
+python -m pip install -e ".[ai,search]"
+if (-not (Test-Path -LiteralPath .env)) {
+    Copy-Item -LiteralPath .env.example -Destination .env
+}
+```
+
+Edit `.env` using the [provider settings in the runbook](docs/RUNBOOK.md#configure). Set your model ID and API key, then check the configuration and launch the dashboard.
+
+```powershell
+python -m pharma_scope doctor
+python -m pharma_scope web --open
+```
+
+Open [the local dashboard](http://127.0.0.1:8765/) if your browser does not open automatically. Search and model requests require internet access. Keep `.env` and `.pharma/` out of Git.
+
+## Documentation
 - [Two-page overview](docs/OVERVIEW.pdf): problem, pipeline, live evaluation and limits.
 - [Overview source](docs/OVERVIEW.md): the editable overview.
 - [Runbook](docs/RUNBOOK.md): installation, API settings, dashboard, resume and export commands.
@@ -11,21 +32,9 @@ Autonomous public-source financial research for pharma and healthcare companies.
 - [Live evaluation](docs/EVALUATION.md) and [real company walkthrough](docs/REAL_CASE.md): actual results, including failed or withheld outcomes.
 - [Requirements assessment](REQUIREMENTS.md): what remains incomplete against the brief.
 
-## Start locally
+## Research time limits
 
-Open a terminal in the project directory:
-
-```powershell
-python -m pip install -e ".[ai,search]"
-python -m pharma_scope doctor
-python -m pharma_scope web --open
-```
-
-Configure the existing local `.env` first using the runbook. Keep keys and `.pharma` out of GitHub. The dashboard runs at [localhost](http://127.0.0.1:8765/); searches and model requests use the internet.
-
-## Bounded 270s cycle
-
-Standard and Wider use the same research budget. Wider allows greater source/page/model coverage, not more time. A supervisor stops a stalled dashboard worker at 280s; saving and display can add overhead. A cycle is not a guarantee of a complete investigation, sufficient data or a supported discovery.
+Standard and Wider each have a 270-second research budget. Wider can check more sources and pages and make more model calls within that time. A supervisor stops stalled dashboard workers at 280 seconds. Saving and displaying results can take longer. A run may finish with too little evidence to draw a conclusion.
 
 ## Research status
 
